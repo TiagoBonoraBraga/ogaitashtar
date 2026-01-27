@@ -43,7 +43,7 @@ RUN npm run build
 # Runner Stage - Production runtime
 # ============================================
 FROM base AS runner
-LABEL org.opencontainers.image.source=https://github.com/TiagoBonoraBraga/ogaitashtar.git
+LABEL org.opencontainers.image.source=https://github.com/TiagoBonoraBraga/ogaitashtar
 
 WORKDIR /app
 

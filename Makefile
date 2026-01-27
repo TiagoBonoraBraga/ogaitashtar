@@ -1,4 +1,4 @@
-# Rica-Pancita PWA - Deployment Makefile
+# Tiago Dev PWA - Deployment Makefile
 # Single source of truth for Docker build, push, and Kubernetes deployment
 
 # Variables from IAC .envrc (source ../iac/.envrc before running)
@@ -17,7 +17,7 @@ FULL_IMAGE := $(REGISTRY)/$(IMAGE_NAME):latest
 
 .PHONY: help
 help: ## Show this help
-	@echo "Rica-Pancita PWA Deployment"
+	@echo "Tiago Dev PWA Deployment"
 	@echo ""
 	@echo "Usage: make [target]"
 	@echo "Note: Production-only deployment"
