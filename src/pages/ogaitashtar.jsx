@@ -2,11 +2,9 @@ import BackgroundVideo from "@/components/organisms/BackgroundVideo/BackgroudVid
 import Layout from "@/components/templates/Layout";
 
 export default function OgaitAshtarPage() {
-    return (
-        <>
-        <Layout>
-            <BackgroundVideo />
-        </Layout>
-        </>
-    )
+	return (
+		<Layout>
+			<BackgroundVideo />
+		</Layout>
+	);
 }
