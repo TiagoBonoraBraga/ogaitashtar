@@ -6,6 +6,8 @@ REGISTRY := ghcr.io/arisecloudsolutions
 IMAGE_NAME := ogaitashtar
 NAMESPACE := ogaitashtar
 HELM_CHART := .helmcharts
+GITHUB_USERNAME := 	arisecloudsolutions
+GITHUB_TOKEN := $(GITHUB_TOKEN)
 
 # Dynamic variables
 GIT_SHA := $(shell git rev-parse --short HEAD)
