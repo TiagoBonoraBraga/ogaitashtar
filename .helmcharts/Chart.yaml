@@ -1,0 +1,6 @@
+apiVersion: v2
+name: ogaitashtar
+description: PWA application for Tiago Dev Profile
+type: application
+version: 1.0.1
+appVersion: "1.0.2"
