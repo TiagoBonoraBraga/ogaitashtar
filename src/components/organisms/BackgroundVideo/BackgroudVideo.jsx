@@ -18,7 +18,7 @@ export default function BackgroundVideo() {
 					</button>
 				</div>
 				<video
-					src={require("/videos/ogaitAshtarVideo.mp4")}
+					src={"/videos/ogaitAshtarVideo.mp4"}
 					autoPlay
 					loop
 					muted
