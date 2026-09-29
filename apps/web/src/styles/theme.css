@@ -70,6 +70,9 @@
   /* estados */
   --color-danger-500: #e5484d;
 
+  /* marcas */
+  --color-whatsapp: #25d366;
+
   /* tipografia (as fontes são carregadas no globals.css) */
   --font-sans: "Open Sans", ui-sans-serif, system-ui, sans-serif;
   --font-heading: "Poppins", "Open Sans", ui-sans-serif, system-ui, sans-serif;

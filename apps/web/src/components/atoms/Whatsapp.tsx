@@ -1,18 +1,17 @@
-import Link from "next/link";
-import Image from "next/image";
-import whatsappLogo from "../../../public/images/whatsapp.png";
+import { FaWhatsapp } from "react-icons/fa";
+import { contact } from "@/mocks/Contact";
+import { buildWhatsappUrl } from "@/utils/whatsapp";
 
 export default function Whatsapp() {
     return (
-        <>
-            <Link
-                href="https://api.whatsapp.com/send?phone=5541988082384"
-                target="_blank"
-            >
-                <div className="fixed bottom-0 right-0 z-9999 mr-5 mb-2 ">
-                    <Image src={whatsappLogo} width={60} height={60} alt="whatsapp" />
-                </div>
-            </Link>
-        </>
-    )
+        <a
+            href={buildWhatsappUrl(contact.whatsappNumber, contact.whatsappMessage)}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Chamar no WhatsApp"
+            className="fixed bottom-5 right-5 z-20 inline-flex h-14 w-14 items-center justify-center rounded-full bg-whatsapp text-white shadow-lg shadow-black/30 transition-transform hover:scale-105 focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-whatsapp/40 motion-reduce:transition-none"
+        >
+            <FaWhatsapp size={30} aria-hidden="true" />
+        </a>
+    );
 }

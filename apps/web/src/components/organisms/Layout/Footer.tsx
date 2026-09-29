@@ -61,7 +61,7 @@ export default function Footer() {
                         </div>
                     </div>
                     <hr className="my-6 border-border sm:mx-auto lg:my-8" />
-                    <div className="sm:flex sm:items-center sm:justify-between">
+                    <div className="sm:flex sm:items-center sm:justify-between sm:pr-24">
                         <span className="text-sm text-muted sm:text-center">All rights reserved by <a href="https://tiagodev.cia.tv/" className={footerLinkClassName}>TiagoDev ©{new Date().getFullYear()}</a>
                         </span>
                         <div className="flex mt-4 sm:justify-center sm:mt-0">
