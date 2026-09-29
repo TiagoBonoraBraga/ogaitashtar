@@ -9,14 +9,14 @@ escrito em TypeScript.
 ```
 .
 ├── apps/
-│   └── web/                      # site em Next.js 14 (pages router) + Tailwind CSS
+│   └── web/                      # site em Next.js 14 (pages router) + Tailwind CSS v4
 │       ├── public/               # imagens, favicon e (opcional) video.mp4
 │       └── src/
 │           ├── components/       # atoms / molecules / organisms / templates
 │           ├── hooks/            # useTheme (dark mode via Context)
 │           ├── mocks/            # dados estáticos (cards e discografia)
 │           ├── pages/            # rotas e API routes
-│           ├── styles/
+│           ├── styles/           # globals.css (imports) e theme.css (tokens do design system)
 │           └── types/            # tipos compartilhados (Album, HomeCard)
 ├── packages/
 │   └── typescript-config/        # tsconfig base compartilhado (@ogaitashtar/typescript-config)
@@ -47,6 +47,22 @@ pnpm start            # serve o build de produção
 ```
 
 Para rodar um script em um único workspace: `pnpm --filter web <script>`.
+
+## Estilo e cores
+
+Todo o design system fica em `apps/web/src/styles/theme.css`, em variáveis CSS
+(Tailwind v4, diretiva `@theme`):
+
+- paleta bruta (`navy`, `electric`, `gold`, `danger`), fontes e breakpoints;
+- tokens semânticos com valor para modo claro (`:root`) e escuro (`.dark`):
+  `background`, `foreground`, `surface`, `surface-2`, `muted`, `border`,
+  `primary`, `primary-hover`, `primary-foreground`, `accent`,
+  `accent-foreground`, `danger`;
+- variants `dark` (por classe no `<html>`), `ss` (<= 1030px) e `sx` (<= 770px).
+
+Nos componentes use sempre os tokens semânticos (`bg-surface`, `text-muted`,
+`hover:bg-primary-hover`, `bg-primary/40`...). Para trocar a paleta do site,
+edite apenas o `theme.css`. Não existe mais `tailwind.config`.
 
 ## Vídeo de fundo
 

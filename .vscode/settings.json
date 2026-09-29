@@ -1,0 +1,4 @@
+{
+  // o linter de CSS do VS Code não conhece as diretivas do Tailwind v4 (@theme, @custom-variant)
+  "css.lint.unknownAtRules": "ignore"
+}

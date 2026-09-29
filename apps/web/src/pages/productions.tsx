@@ -18,8 +18,7 @@ export default function Productions() {
         <>
         <Layout>
             <Head />
-            <div className='mb-10'>kkkkk</div>
-            <main className='bg-black-500/30'>
+            <main className='bg-background'>
                 <MainsoloBanner />
                 <div className=' ss:w-full  py-5 '>       
                     <div 
@@ -27,7 +26,7 @@ export default function Productions() {
                             setAlbumCardAlmaStatus(!isVisibleAlma);
                         }}
                     >
-                        <div className="flex flex-row justify-center items-center  ring-1 ring-black-500 hover:ring-2 rounded-sm bg-white-500 cursor-pointer ">
+                        <div className="flex flex-row justify-center items-center cursor-pointer rounded-xs border border-border bg-white transition-colors hover:border-primary">
                                     <CustomImage
                                         src="/images/logoAlma.png"
                                         alt="Logo Alma Negra"
@@ -45,7 +44,7 @@ export default function Productions() {
                             setAlbumCardTripaStatus(!isVisibleTripa);
                         }}
                     >
-                        <div className="flex flex-row justify-center items-center  ring-1 ring-black-500 hover:ring-2 rounded-sm bg-white-500 cursor-pointer ">
+                        <div className="flex flex-row justify-center items-center cursor-pointer rounded-xs border border-border bg-white transition-colors hover:border-primary">
                                     <CustomImage
                                         src="/images/logoTripanossoma.jpeg"
                                         alt="Logo Tripanossoma"
@@ -62,7 +61,7 @@ export default function Productions() {
                             setAlbumCardSfStatus(!isVisibleSf);
                         }}
                     >
-                        <div className="flex flex-row justify-center items-center  ring-1 ring-black-500 hover:ring-2 rounded-sm bg-white-500 cursor-pointer ">
+                        <div className="flex flex-row justify-center items-center cursor-pointer rounded-xs border border-border bg-white transition-colors hover:border-primary">
                                     <CustomImage
                                         src="/images/sflogo.jpg"
                                         alt="Logo Sem Futuro"
@@ -79,7 +78,7 @@ export default function Productions() {
                             setAlbumCardFeridaStatus(!isVisibleFerida);
                         }}
                     >
-                        <div className="flex flex-row justify-center items-center  ring-1 ring-black-500 hover:ring-2 rounded-sm bg-white-500 cursor-pointer ">
+                        <div className="flex flex-row justify-center items-center cursor-pointer rounded-xs border border-border bg-white transition-colors hover:border-primary">
                                     <CustomImage
                                         src="/images/logoFerida.jpeg"
                                         alt="Logo Ferida Aberta"

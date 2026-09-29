@@ -19,9 +19,11 @@ export default function ThemeContextProvider({ children }: { children: ReactNode
 
     const [darkMode, setDarkMode] = useState(true);
 
+    // restaura a preferência salva; sem preferência, o padrão é o modo escuro
     useEffect(() => {
         const theme = localStorage.getItem("theme");
-        if (theme === "dark") setDarkMode(false)
+        if (theme === "light") setDarkMode(false);
+        if (theme === "dark") setDarkMode(true);
     }, []);
 
     useEffect(() => {

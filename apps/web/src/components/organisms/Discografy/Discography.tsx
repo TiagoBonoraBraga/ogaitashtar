@@ -16,9 +16,9 @@ export default function Discography({ albums }: DiscographyProps) {
          <section className="ss:w-auto mt-5">
 
                 {albums.map((album, index) => (
-                    <section key={index} className="ring-1 ring-black-500 max-w-[1400px] h-auto w-full m-auto p-4 rounded-sm mb-10 bg-black-500/30">
+                    <section key={index} className="border border-border max-w-[1400px] h-auto w-full m-auto p-4 rounded-sm mb-10 bg-surface">
                         <div className="relative group">
-                            <div className="  flex flex-row ring-1 ring-black-500 gap-5 py-5 px-5 rounded-sm bg-white-500">
+                            <div className="  flex flex-row border border-border gap-5 py-5 px-5 rounded-sm bg-background">
                                 <div className="flex flex-row ss:flex-col gap-5 ss:gap-0 ">
                                     <div>
                                         <CustomImage
@@ -28,7 +28,7 @@ export default function Discography({ albums }: DiscographyProps) {
                                             height={300}
                                         />
                                     </div>
-                                    <div className="flex flex-col ring-1 ring-black-500 w-full mr-5 p-3 rounded-sm">
+                                    <div className="flex flex-col border border-border w-full mr-5 p-3 rounded-sm">
                                         <div className="flex flex-row justify-start ">
                                             <div className="flex flex-row ss:flex-col justify-start gap-5 ">
                                                 <h2 className=" rounded-sm px-1 py-1 w-60 font-bold ">{album.name_album}</h2>
@@ -89,8 +89,8 @@ export default function Discography({ albums }: DiscographyProps) {
                                     </div>
                                 </div>
                             </div>
-                            <div className=" justify-evenly items-center ring-1 ring-black-500  gap-5 py-5 px-5 rounded-sm mt-2 bg-white-500 ">
-                                <div className="flex flex-row ss:flex-col justify-evenly gap-5 ss:ring-1 ss:ring-black-500 ss:items-center">
+                            <div className=" justify-evenly items-center border border-border  gap-5 py-5 px-5 rounded-sm mt-2 bg-background ">
+                                <div className="flex flex-row ss:flex-col justify-evenly gap-5 ss:border ss:border-border ss:items-center">
                                     <div className="ss:mt-4">
                                         <CustomIframe
                                             src={album.frame1}

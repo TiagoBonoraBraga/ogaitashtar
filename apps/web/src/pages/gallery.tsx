@@ -7,7 +7,7 @@ export default function Gallery() {
         <>
         <Layout>
             <Head />
-            <main className="mt-[60px]">
+            <main>
                 <ImageGallery />
             </main>
         </Layout>

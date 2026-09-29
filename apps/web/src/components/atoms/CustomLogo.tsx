@@ -5,7 +5,7 @@ interface CustomLogoProps {
 export default function CustomLogo({ title }: CustomLogoProps) {
     return (
     <>
-    <h1 className="dark:text-white-500">
+    <h1 className="font-heading text-xl font-semibold text-foreground">
         {title}
     </h1>
     </>)

@@ -8,13 +8,13 @@ export default function ThemeToggle() {
     return (
         <>
             <div
-                className="relative w-16 h- 8 flex items-center dark:bg-medium bg-gray-200 cursor-pointer rounded-full p-1"
+                className="relative flex h-8 w-16 cursor-pointer items-center rounded-full bg-surface-2 p-1 ring-1 ring-border"
                 onClick={() => setDarkMode(!darkMode)}>
-                <IoMoonOutline size={18} className="text-black-500 cursor-pointer" />
-                <div className="absolute bg-medium dark:bg-yellow-500 w-6 h-6 rounded-full shadow-md transform transition-transform duration-300"
+                <IoMoonOutline size={18} className="cursor-pointer text-foreground" />
+                <div className="absolute h-6 w-6 rounded-full bg-accent shadow-md transform transition-transform duration-300"
                     style={darkMode ? { left: "2px" } : { right: "2px" }}
                 ></div>
-                <CiSun size={25} className="ml-auto text-yellow-500 cursor-pointer" />
+                <CiSun size={25} className="ml-auto cursor-pointer text-accent" />
             </div>
         </>
     )

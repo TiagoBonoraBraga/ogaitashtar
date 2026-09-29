@@ -5,8 +5,8 @@ interface CustomH1Props {
 export default function CustomH1({ title }: CustomH1Props) {
     return (
         <>
-        <h1  className="py-10 text- white-500 text-8xl ss:text-4xl font-bold ss:flex ss:justify-center ss:items-center ">
-            {title}          
+        <h1 className="font-heading text-5xl font-bold leading-[1.05] tracking-tight text-foreground sm:text-6xl lg:text-7xl">
+            {title}
         </h1>
         </>
     )

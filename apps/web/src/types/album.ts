@@ -1,3 +1,5 @@
+import type { ImageItem } from './media'
+
 export interface SocialLinks {
   urlMediaFace: string
   urlMediaYoutube: string
@@ -35,4 +37,25 @@ export interface Album extends SocialLinks {
   nameMusic8: string
   nameMusic9: string
   nameMusic10: string
+}
+
+export type StreamingPlatform = 'spotify' | 'youtube'
+
+export interface StreamingLink {
+  platform: StreamingPlatform
+  /** deixe vazio para ocultar o botão */
+  href: string
+}
+
+/** Lançamento em destaque (álbum solo) */
+export interface AlbumRelease {
+  eyebrow: string
+  title: string
+  artist: string
+  description: string
+  tags: string[]
+  cover: ImageItem
+  /** página interna com mais detalhes do álbum */
+  detailsHref: string
+  streaming: StreamingLink[]
 }

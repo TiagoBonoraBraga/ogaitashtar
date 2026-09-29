@@ -48,14 +48,13 @@ const ImgAction = (action?: GalleryAction) => {
     return (
         <>
         {data.img &&
-            <div className="fixed flex justify-center items-center overflow-hidden h-screen w-full bg-black-500/80 ">
-                <button onClick={()=> ImgAction()} className="absolute top-7 right-5 text-2xl text-white-500 hover:text-red-500 ss:hover:text-red-500">X</button>
-                    <button onClick={()=> ImgAction("previous-image")} className="font-semibold bg-white-500 rounded-md p-2 mr-5 ss:absolute ss:left-1 ss:top-[340px] ">Back</button>
+            <div className="fixed flex justify-center items-center overflow-hidden h-screen w-full bg-black/80 ">
+                <button onClick={()=> ImgAction()} className="absolute top-7 right-5 text-2xl text-white hover:text-danger">X</button>
+                    <button onClick={()=> ImgAction("previous-image")} className="font-semibold bg-surface text-foreground rounded-md p-2 mr-5 ss:absolute ss:left-1 ss:top-[340px] ">Back</button>
                 <img src={data.img} className=" mb-40 p-5 mt-36 ss:mt-0 ss:p-1 ss:mb-64 rounded-md w-[50%] ss:w-96 " alt="Fotos" />
-                <button onClick={()=> ImgAction("next-image")} className="font-semibold bg-white-500 rounded-md p-2 ml-5 ss:absolute ss:right-1 ss:top-[340px] ">Próx</button>
+                <button onClick={()=> ImgAction("next-image")} className="font-semibold bg-surface text-foreground rounded-md p-2 ml-5 ss:absolute ss:right-1 ss:top-[340px] ">Próx</button>
             </div>
         }
-            {/* <h1 className=" flex flex-row justify-center items-center py-10 text-3xl lg font-semibold bg-gray-200 ring-1 ring-black-500">Trilhas e Inline-Street</h1> */}
             <div className="flex flex-wrap justify-center items-center p-2 w-full ">
                 {images.map((image, i) => (
                     <img

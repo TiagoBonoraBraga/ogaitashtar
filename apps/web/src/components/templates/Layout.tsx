@@ -9,11 +9,12 @@ interface LayoutProps {
 export default function Layout({ children }: LayoutProps){
     return (
         <>
-      
             <Header />
-            {children}
+            {/* compensa a altura do menu flutuante (top-4 + h-14) */}
+            <div className="pt-20">
+                {children}
+            </div>
             <Footer />
-      
         </>
     )
 }
