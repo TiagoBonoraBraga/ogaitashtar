@@ -1,40 +1,61 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Ogait Ashtar
 
-## Getting Started
+Site do guitarrista curitibano Ogait Ashtar. Monorepo gerenciado com
+[Turborepo](https://turborepo.dev) e [pnpm workspaces](https://pnpm.io/workspaces),
+escrito em TypeScript.
 
-First, run the development server:
+## Estrutura
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```
+.
+├── apps/
+│   └── web/                      # site em Next.js 14 (pages router) + Tailwind CSS
+│       ├── public/               # imagens, favicon e (opcional) video.mp4
+│       └── src/
+│           ├── components/       # atoms / molecules / organisms / templates
+│           ├── hooks/            # useTheme (dark mode via Context)
+│           ├── mocks/            # dados estáticos (cards e discografia)
+│           ├── pages/            # rotas e API routes
+│           ├── styles/
+│           └── types/            # tipos compartilhados (Album, HomeCard)
+├── packages/
+│   └── typescript-config/        # tsconfig base compartilhado (@ogaitashtar/typescript-config)
+├── package.json                  # scripts da raiz (delegam para o turbo)
+├── pnpm-workspace.yaml
+└── turbo.json                    # pipeline de tasks (dev, build, lint, check-types, start)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Requisitos
 
-You can start editing the page by modifying `pages/index.js`. The page auto-updates as you edit the file.
+- Node.js >= 18.17
+- pnpm 11 (a versão fixada está em `packageManager` no `package.json`)
 
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.js`.
+## Comandos
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
+Todos rodam a partir da raiz do repositório:
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+```bash
+pnpm install          # instala as dependências de todos os workspaces
 
-## Learn More
+pnpm dev              # sobe todos os apps em modo dev (turbo)
+pnpm dev:web          # sobe apenas o site (http://localhost:3000)
 
-To learn more about Next.js, take a look at the following resources:
+pnpm check-types      # tsc --noEmit em todos os pacotes
+pnpm lint             # next lint
+pnpm build            # next build (com cache do turbo)
+pnpm start            # serve o build de produção
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Para rodar um script em um único workspace: `pnpm --filter web <script>`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+## Vídeo de fundo
 
-## Deploy on Vercel
+A página `/ogaitashtar` reproduz `/video.mp4`. Coloque o arquivo em
+`apps/web/public/video.mp4` (clipe em loop, sem áudio). Enquanto o arquivo não
+existir a página renderiza normalmente, apenas sem o vídeo.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deploy
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+O build de produção fica em `apps/web/.next`. Para imagens Docker ou pipelines
+de CI, lembre-se de rodar `pnpm install` na raiz e `pnpm --filter web build`
+(ou `pnpm build`), e não `npm ci` dentro de `apps/web`.

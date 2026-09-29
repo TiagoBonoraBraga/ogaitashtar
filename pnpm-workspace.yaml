@@ -1,0 +1,9 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+# Aprovação de scripts de build de dependências (pnpm 11).
+# A binding nativa do unrs-resolver já é instalada como pacote opcional,
+# então o postinstall dele é dispensável.
+allowBuilds:
+  unrs-resolver: false
